@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bingo Kaart</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background: #f0f8ff;
+  }
+  h1 {
+    margin-bottom: 20px;
+  }
+  table {
+    border-collapse: collapse;
+  }
+  td {
+    width: 60px;
+    height: 60px;
+    text-align: center;
+    vertical-align: middle;
+    border: 2px solid #333;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    background-color: #fff;
+    transition: background-color 0.2s;
+  }
+  td.marked {
+    background-color: #32cd32;
+    color: #fff;
+  }
+  button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h1>Bingo Kaart</h1>
+<table id="bingo"></table>
+
+<button onclick="resetBingo()">Reset</button>
+
+<script>
+  const bingoSize = 5;
+  const table = document.getElementById('bingo');
+
+  function createBingo() {
+    table.innerHTML = '';
+    for (let i = 0; i < bingoSize; i++) {
+      const row = document.createElement('tr');
+      for (let j = 0; j < bingoSize; j++) {
+        const cell = document.createElement('td');
+        cell.textContent = Math.floor(Math.random() * 75) + 1; // willekeurige nummers
+        cell.addEventListener('click', () => cell.classList.toggle('marked'));
+        row.appendChild(cell);
+      }
+      table.appendChild(row);
+    }
+  }
+
+  function resetBingo() {
+    createBingo();
+  }
+
+  createBingo();
+</script>
+
+</body>
+</html>
